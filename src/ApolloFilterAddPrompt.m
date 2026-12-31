@@ -26,7 +26,12 @@ void ApolloFilterPresentAddPrompt(UIViewController *presenter,
     [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
     UIAlertAction *add = [UIAlertAction actionWithTitle:@"Add" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         NSString *text = weakAlert.textFields.firstObject.text ?: @"";
-        if (ApolloFilterPromptHasText(text) && onAdd) onAdd(text);
+        if (!ApolloFilterPromptHasText(text) || !onAdd) return;
+        onAdd(text);
+        // Confirmation haptic: every add (keyword, subreddit, tag, flair) lands
+        // here, so one success tick covers all of them. Fired after onAdd, which
+        // returns nothing, so this fires for any non-empty entry the user confirmed.
+        [[[UINotificationFeedbackGenerator alloc] init] notificationOccurred:UINotificationFeedbackTypeSuccess];
     }];
     add.enabled = NO;
     [alert addAction:add];
