@@ -138,6 +138,22 @@ static NSString *ApolloOpenInAppSavedNitterHost(void) {
             [[NSUserDefaults standardUserDefaults] setBool:sender.isOn forKey:UDKeyOpenLinksInGitHubApp];
         }];
 
+    ApolloSettingsRow *appleMusic =
+        [ApolloSettingsRow switchRowWithID:@"apple-music"
+                                     title:@"Apple Music"
+                                      isOn:^BOOL { return [[NSUserDefaults standardUserDefaults] boolForKey:UDKeyOpenLinksInAppleMusicApp]; }
+                                  onToggle:^(UISwitch *sender) {
+            [[NSUserDefaults standardUserDefaults] setBool:sender.isOn forKey:UDKeyOpenLinksInAppleMusicApp];
+        }];
+
+    ApolloSettingsRow *spotify =
+        [ApolloSettingsRow switchRowWithID:@"spotify"
+                                     title:@"Spotify"
+                                      isOn:^BOOL { return [[NSUserDefaults standardUserDefaults] boolForKey:UDKeyOpenLinksInSpotifyApp]; }
+                                  onToggle:^(UISwitch *sender) {
+            [[NSUserDefaults standardUserDefaults] setBool:sender.isOn forKey:UDKeyOpenLinksInSpotifyApp];
+        }];
+
     ApolloSettingsRow *steam =
         [ApolloSettingsRow switchRowWithID:@"steam"
                                      title:@"Steam"
@@ -205,7 +221,7 @@ static NSString *ApolloOpenInAppSavedNitterHost(void) {
     return @[
         [ApolloSettingsSection sectionWithTitle:@"Apps"
                                          footer:@"When enabled, links to these services open directly in their app (if installed) instead of a web view."
-                                           rows:@[ bluesky, gitHub, steam ]],
+                                           rows:@[ bluesky, gitHub, appleMusic, spotify, steam ]],
         [ApolloSettingsSection sectionWithTitle:@"Videos"
                                          footer:@"Play in Post plays a video right where it is, then follows your Picture in Picture settings as you scroll. Off opens it as a web link."
                                            rows:@[ youTube ]],

@@ -384,6 +384,16 @@ static BOOL ApolloIsBlueskyHost(NSString *host) {
     return ApolloHostMatchesDomains(host, @[@"bsky.app"]);
 }
 
+// music.apple.com (Apple Music album, song, and artist pages).
+static BOOL ApolloIsAppleMusicHost(NSString *host) {
+    return ApolloHostMatchesDomains(host, @[@"music.apple.com"]);
+}
+
+// open.spotify.com, plus the spotify.link short links that redirect there.
+static BOOL ApolloIsSpotifyHost(NSString *host) {
+    return ApolloHostMatchesDomains(host, @[@"open.spotify.com", @"spotify.link"]);
+}
+
 // Open `url` in its dedicated app via Universal Links when `enabledKey` is on.
 // Returns YES if an open was attempted (caller should return early).
 static BOOL ApolloTryOpenViaUniversalLink(NSURL *url, NSString *serviceName, NSString *enabledKey, void (^fallbackHandler)(void)) {
@@ -616,6 +626,10 @@ static BOOL ApolloTryOpenInDedicatedApp(NSURL *url, void (^fallbackHandler)(void
         ApolloTryOpenViaUniversalLink(url, @"GitHub", @"OpenLinksInGitHubApp", fallbackHandler)) return YES;
     if (ApolloIsBlueskyHost(host) &&
         ApolloTryOpenViaUniversalLink(url, @"Bluesky", @"OpenLinksInBlueskyApp", fallbackHandler)) return YES;
+    if (ApolloIsAppleMusicHost(host) &&
+        ApolloTryOpenViaUniversalLink(url, @"Apple Music", @"OpenLinksInAppleMusicApp", fallbackHandler)) return YES;
+    if (ApolloIsSpotifyHost(host) &&
+        ApolloTryOpenViaUniversalLink(url, @"Spotify", @"OpenLinksInSpotifyApp", fallbackHandler)) return YES;
     if (ApolloIsTwitterHost(host) &&
         (ApolloTryOpenTwitterViaNitter(url) || ApolloTryOpenTwitterInApp(url))) return YES;
     return NO;

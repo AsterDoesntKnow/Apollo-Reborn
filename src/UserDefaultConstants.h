@@ -254,6 +254,10 @@ static NSString *const UDKeyIconOnlySavedHideUsernameOnTabBar = @"IconOnlySavedH
 // key string literals are duplicated in ApolloShareLinks.xm; keep them in sync.
 static NSString *const UDKeyOpenLinksInGitHubApp  = @"OpenLinksInGitHubApp";
 static NSString *const UDKeyOpenLinksInBlueskyApp = @"OpenLinksInBlueskyApp";
+// Apple Music (music.apple.com) and Spotify (open.spotify.com, spotify.link) links
+// open in their app when it claims the domain's Universal Links (default OFF).
+static NSString *const UDKeyOpenLinksInAppleMusicApp = @"OpenLinksInAppleMusicApp";
+static NSString *const UDKeyOpenLinksInSpotifyApp    = @"OpenLinksInSpotifyApp";
 // "Open via Nitter": open tapped x.com / twitter.com links on a Nitter mirror
 // instead of X (BOOL, default OFF / unset), and the instance to use ("host" or
 // "host:port" for https, "http://"-prefixed for a plain-http self-hosted
