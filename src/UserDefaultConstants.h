@@ -1115,3 +1115,6 @@ static NSString *const UDKeyKitsuUserID = @"KitsuUserID";
 // (ApolloSavedCategoryStore.m). No registered default: a category
 // without an entry is given a color the first time it is seen.
 static NSString *const UDKeySavedCategoryStyles = @"SavedCategoryStyles";
+// Swipe slots set to None (Settings → Gestures), as "area:point" strings
+// (ApolloSwipeNone.xm). Default: none.
+static NSString *const UDKeyDisabledSwipeSlots = @"DisabledSwipeSlots";

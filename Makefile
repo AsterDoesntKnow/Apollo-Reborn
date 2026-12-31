@@ -361,6 +361,7 @@ ApolloReborn_FILES = \
     $(SRC_DIR)/ApolloContextMenuPreviewTheme.xm \
     $(SRC_DIR)/ApolloPostPreviewWindowGuard.xm \
     $(SRC_DIR)/ApolloActionMenu.xm \
+    $(SRC_DIR)/ApolloSwipeNone.xm \
     $(SRC_DIR)/ApolloActionMenuLayout.m \
     $(SRC_DIR)/ApolloHostedVideo.m \
     $(SRC_DIR)/ApolloRedditVideoPlaylist.m \
