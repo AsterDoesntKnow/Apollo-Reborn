@@ -138,6 +138,14 @@ static NSString *ApolloOpenInAppSavedNitterHost(void) {
             [[NSUserDefaults standardUserDefaults] setBool:sender.isOn forKey:UDKeyOpenLinksInGitHubApp];
         }];
 
+    ApolloSettingsRow *wikipedia =
+        [ApolloSettingsRow switchRowWithID:@"wikipedia"
+                                     title:@"Wikipedia"
+                                      isOn:^BOOL { return [[NSUserDefaults standardUserDefaults] boolForKey:UDKeyOpenLinksInWikipediaApp]; }
+                                  onToggle:^(UISwitch *sender) {
+            [[NSUserDefaults standardUserDefaults] setBool:sender.isOn forKey:UDKeyOpenLinksInWikipediaApp];
+        }];
+
     ApolloSettingsRow *steam =
         [ApolloSettingsRow switchRowWithID:@"steam"
                                      title:@"Steam"
@@ -205,7 +213,7 @@ static NSString *ApolloOpenInAppSavedNitterHost(void) {
     return @[
         [ApolloSettingsSection sectionWithTitle:@"Apps"
                                          footer:@"When enabled, links to these services open directly in their app (if installed) instead of a web view."
-                                           rows:@[ bluesky, gitHub, steam ]],
+                                           rows:@[ bluesky, gitHub, steam, wikipedia ]],
         [ApolloSettingsSection sectionWithTitle:@"Videos"
                                          footer:@"Play in Post plays a video right where it is, then follows your Picture in Picture settings as you scroll. Off opens it as a web link."
                                            rows:@[ youTube ]],

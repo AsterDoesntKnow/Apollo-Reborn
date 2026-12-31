@@ -384,6 +384,11 @@ static BOOL ApolloIsBlueskyHost(NSString *host) {
     return ApolloHostMatchesDomains(host, @[@"bsky.app"]);
 }
 
+// en.wikipedia.org, de.wikipedia.org, ... (and wikipedia.org itself).
+static BOOL ApolloIsWikipediaHost(NSString *host) {
+    return ApolloHostMatchesDomains(host, @[@"wikipedia.org"]);
+}
+
 // Open `url` in its dedicated app via Universal Links when `enabledKey` is on.
 // Returns YES if an open was attempted (caller should return early).
 static BOOL ApolloTryOpenViaUniversalLink(NSURL *url, NSString *serviceName, NSString *enabledKey, void (^fallbackHandler)(void)) {
@@ -616,6 +621,8 @@ static BOOL ApolloTryOpenInDedicatedApp(NSURL *url, void (^fallbackHandler)(void
         ApolloTryOpenViaUniversalLink(url, @"GitHub", @"OpenLinksInGitHubApp", fallbackHandler)) return YES;
     if (ApolloIsBlueskyHost(host) &&
         ApolloTryOpenViaUniversalLink(url, @"Bluesky", @"OpenLinksInBlueskyApp", fallbackHandler)) return YES;
+    if (ApolloIsWikipediaHost(host) &&
+        ApolloTryOpenViaUniversalLink(url, @"Wikipedia", @"OpenLinksInWikipediaApp", fallbackHandler)) return YES;
     if (ApolloIsTwitterHost(host) &&
         (ApolloTryOpenTwitterViaNitter(url) || ApolloTryOpenTwitterInApp(url))) return YES;
     return NO;
